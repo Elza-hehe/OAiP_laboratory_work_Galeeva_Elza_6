@@ -1,0 +1,23 @@
+﻿<Window x:Class="lab6.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab6"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10" Height="379">
+                <TextBlock Text="лабораторная работа №6" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="5"/>
+                <TextBlock Text="Галеева Эльза Аскаровна" FontSize="14" HorizontalAlignment="Center" Margin="5"/>
+                <Button Content="открыть окно 2.1" Width="195" Height="42" Margin="5" Click="ClickEventsWindow"/>
+                <Button Content="открыть окно 2.2" Width="195" Height="42" Margin="5" Click="ClickPalindromeWindow"/>
+                <Button Content="открыть окно 3.1" Width="195" Height="42" Margin="5" Click="ClickArrayWindow"/>
+                <Button Content="открыть окно 3.2" Width="195" Height="42" Margin="5" Click="ClickMultiplicationWindow"/>
+                <Button Content="открыть окно 4.3" Width="195" Height="42" Margin="5" Click="ClickMatrixWindow"/>
+                <Button Content="открыть окно 5.1" Width="195" Height="42" Margin="5" Click="ClickSalaryWindow"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

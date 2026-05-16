@@ -1,0 +1,60 @@
+﻿<Window x:Class="lab6.MatrixWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab6"
+        mc:Ignorable="d"
+        Title="MatrixWindow" Height="450" Width="800">
+    <Grid Margin="10" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="отражение неквадратной матрицы относительно вертикальной оси. матрица это двумерный динамический массив, размеры вводятся пользователем, значения случайные вещественные от –10 до 10."
+                   TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,5" 
+                   FontWeight="Normal" Foreground="Black" Background="White"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10" Background="White">
+            <Label Content="строки:" Target="{Binding ElementName=txtRows}" Background="White"/>
+            <TextBox x:Name="txtRows" Width="50" Margin="5,0" Background="White"/>
+            <Label Content="столбцы:" Target="{Binding ElementName=txtCols}" Background="White"/>
+            <TextBox x:Name="txtCols" Width="50" Margin="5,0" Background="White"/>
+            <Button x:Name="btnGenerate" Content="сгенерировать" Padding="10,5" Click="BtnGenerate_Click"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="2" Header="исходная матрица" Margin="0,5" Background="White">
+            <DataGrid x:Name="dgOriginal" 
+                      AutoGenerateColumns="True" 
+                      IsReadOnly="True"
+                      AutoGeneratingColumn="DgOriginal_AutoGeneratingColumn"
+                      CanUserSortColumns="False"
+                      CanUserResizeColumns="False"
+                      CanUserReorderColumns="False"
+                      GridLinesVisibility="None"
+                      AlternatingRowBackground="White"
+                      Background="White"
+                      HeadersVisibility="Column"/>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3" Header="отражённая матрица" Margin="0,5" Background="White">
+            <DataGrid x:Name="dgReflected" 
+                      AutoGenerateColumns="True" 
+                      IsReadOnly="True"
+                      AutoGeneratingColumn="DgReflected_AutoGeneratingColumn"
+                      CanUserSortColumns="False"
+                      CanUserResizeColumns="False"
+                      CanUserReorderColumns="False"
+                      GridLinesVisibility="None"
+                      AlternatingRowBackground="White"
+                      Background="White"
+                      HeadersVisibility="Column"/>
+        </GroupBox>
+        <TextBlock x:Name="ErrorText" Grid.Row="4" Text="" HorizontalAlignment="Center" Margin="0,5" 
+                   FontWeight="Normal" Foreground="Black" Background="White"/>
+    </Grid>
+</Window>

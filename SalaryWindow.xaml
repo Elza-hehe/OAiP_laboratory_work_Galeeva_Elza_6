@@ -1,0 +1,48 @@
+﻿<Window x:Class="lab6.SalaryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab6"
+        mc:Ignorable="d"
+        Title="SalaryWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="поле first–вещественное положительное число, оклад; поле second –целое положительное число, количество отработанных дней в месяце. реализовать метод summa() – вычисление начисленной зарплаты для заданного месяца: оклад / дни_месяца * отработанные_дни."
+                   Foreground="Black" FontSize="12" TextWrapping="Wrap" Margin="5"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="оклад:" 
+               VerticalAlignment="Center" Margin="5"/>
+        <TextBox x:Name="FirstTextBox" Grid.Row="1" Grid.Column="1" 
+                 Margin="5" Padding="3" VerticalAlignment="Center"/>
+        <Label Grid.Row="2" Grid.Column="0" Content="отработано дней:" 
+               VerticalAlignment="Center" Margin="5"/>
+        <TextBox x:Name="SecondTextBox" Grid.Row="2" Grid.Column="1" 
+                 Margin="5" Padding="3" VerticalAlignment="Center"/>
+        <Label Grid.Row="3" Grid.Column="0" Content="дней в месяце:" 
+               VerticalAlignment="Center" Margin="5"/>
+        <TextBox x:Name="DaysInMonthTextBox" Grid.Row="3" Grid.Column="1" 
+                 Margin="5" Padding="3" VerticalAlignment="Center"/>
+
+        <Button x:Name="CalculateButton" Grid.Row="4" Grid.ColumnSpan="2" 
+                Content="рассчитать зарплату" Width="150" Height="30" 
+                Margin="5" Click="CalculateButton_Click"/>
+
+        <TextBlock x:Name="ResultTextBlock" Grid.Row="5" Grid.ColumnSpan="2" 
+                   Text="зарплата: " FontSize="16" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="10"/>
+    </Grid>
+</Window>

@@ -1,0 +1,50 @@
+﻿<Window x:Class="lab6.ЕventsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:lab6"
+        mc:Ignorable="d"
+        Title="ЕventsWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="напишите программу, которая принимает возраст пользователя и проверяет, может ли он посещать определенные мероприятия" 
+                   FontSize="16" FontWeight="Bold" 
+                   TextWrapping="Wrap" Margin="10" HorizontalAlignment="Center"/>
+
+        <TextBlock Grid.Row="1" 
+                   Text="введите ваш возраст:" 
+                   FontWeight="Bold" Margin="0,5,0,5"/>
+
+        <TextBox x:Name="AgeInput" Grid.Row="2" Width="100" 
+                 HorizontalAlignment="Left" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="3" 
+                   Text="выберите мероприятия:" 
+                   FontWeight="Bold" Margin="0,5,0,5"/>
+
+        <StackPanel Grid.Row="4" Margin="10,0,0,10">
+            <CheckBox x:Name="MoviePG12" Content="фильм Шерлок, допускается с 12 лет"/>
+            <CheckBox x:Name="MovieG" Content="фильм Гарри Поттер (последняя часть), допускается с 16 лет"/>
+            <CheckBox x:Name="Vote" Content="голосование на выборах, допускается с 18 лет"/>
+            <CheckBox x:Name="Drive" Content="вождение автомобиля, допускается с 18 лет"/>
+            <CheckBox x:Name="Casino" Content="пойти в депутаты, допускается с 21 года"/>
+        </StackPanel>
+
+        <Button x:Name="CheckAgeButton" Grid.Row="5" Content="проверить доступ" 
+                Click="CheckAgeButton_Click" Width="150" Height="30" 
+                HorizontalAlignment="Left" Margin="0,5"/>
+        <TextBlock x:Name="AgeResult" Grid.Row="6" TextWrapping="Wrap" 
+                   Margin="0,10,0,0" FontSize="14" Foreground="Black"/>
+    </Grid>
+</Window>
